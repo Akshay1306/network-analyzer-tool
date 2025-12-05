@@ -1,0 +1,58 @@
+!
+version 15.1
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname PROBLEM_DEVICE
+!
+boot-start-marker
+boot-end-marker
+!
+enable secret 5 $1$mERr$hx5rVt7rPNoS4wqbXKX7m0
+!
+no aaa new-model
+ethernet lmi ce
+!
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+redundancy
+!
+interface FastEthernet0/0
+ description Duplicate IP - PROBLEM!
+ ip address 192.168.1.1 255.255.255.0
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1
+ description MTU Mismatch - PROBLEM!
+ ip address 10.0.50.1 255.255.255.252
+ mtu 1400
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0
+ description Unused interface - PROBLEM!
+ shutdown
+!
+! Missing routing protocol - PROBLEM!
+! No OSPF or other routing configured
+!
+ip forward-protocol nd
+!
+! Duplicate VLAN issues would go here for switches
+!
+no ip http server
+no ip http secure-server
+!
+control-plane
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+!
+end

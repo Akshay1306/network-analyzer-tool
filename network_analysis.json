@@ -1,0 +1,230 @@
+{
+  "devices": {
+    "PROBLEM_DEVICE": {
+      "hostname": "PROBLEM_DEVICE",
+      "device_type": "unknown",
+      "model": "Unknown",
+      "ios_version": "15.1",
+      "routing_protocols": [],
+      "vlans": {},
+      "interfaces": {
+        "FastEthernet0/0": {
+          "name": "FastEthernet0/0",
+          "ip_address": "192.168.1.1",
+          "subnet_mask": "255.255.255.0",
+          "vlan": 0,
+          "status": "administratively down",
+          "description": "Duplicate IP - PROBLEM!"
+        }
+      }
+    },
+    "R1": {
+      "hostname": "R1",
+      "device_type": "router",
+      "model": "Unknown",
+      "ios_version": "15.1",
+      "routing_protocols": [
+        "OSPF"
+      ],
+      "vlans": {},
+      "interfaces": {
+        "FastEthernet0/0": {
+          "name": "FastEthernet0/0",
+          "ip_address": "192.168.1.1",
+          "subnet_mask": "255.255.255.0",
+          "vlan": 0,
+          "status": "up",
+          "description": "Connection to SW1"
+        }
+      }
+    },
+    "R2": {
+      "hostname": "R2",
+      "device_type": "router",
+      "model": "Unknown",
+      "ios_version": "15.1",
+      "routing_protocols": [
+        "OSPF",
+        "BGP"
+      ],
+      "vlans": {},
+      "interfaces": {
+        "FastEthernet0/0": {
+          "name": "FastEthernet0/0",
+          "ip_address": "10.0.12.2",
+          "subnet_mask": "255.255.255.252",
+          "vlan": 0,
+          "status": "up",
+          "description": "Connection to R1"
+        }
+      }
+    },
+    "R3": {
+      "hostname": "R3",
+      "device_type": "router",
+      "model": "Unknown",
+      "ios_version": "15.1",
+      "routing_protocols": [
+        "OSPF"
+      ],
+      "vlans": {},
+      "interfaces": {
+        "FastEthernet0/0": {
+          "name": "FastEthernet0/0",
+          "ip_address": "10.0.23.2",
+          "subnet_mask": "255.255.255.252",
+          "vlan": 0,
+          "status": "up",
+          "description": "Connection to R2"
+        }
+      }
+    },
+    "SW1": {
+      "hostname": "SW1",
+      "device_type": "switch",
+      "model": "Unknown",
+      "ios_version": "12.2",
+      "routing_protocols": [],
+      "vlans": {
+        "10": "SALES"
+      },
+      "interfaces": {
+        "FastEthernet0/1": {
+          "name": "FastEthernet0/1",
+          "ip_address": "192.168.99.10",
+          "subnet_mask": "255.255.255.0",
+          "vlan": 10,
+          "status": "up",
+          "description": "Access port for PC1"
+        }
+      }
+    }
+  },
+  "issues": [
+    {
+      "severity": "critical",
+      "category": "ip_addressing",
+      "device": "R1",
+      "interface": "FastEthernet0/0",
+      "description": "Duplicate IP address 192.168.1.1",
+      "recommendation": "Change IP address on R1 FastEthernet0/0 or PROBLEM_DEVICE FastEthernet0/0"
+    },
+    {
+      "severity": "warning",
+      "category": "topology",
+      "device": "R1",
+      "interface": "",
+      "description": "Device has only 1 active interface(s)",
+      "recommendation": "Consider adding redundant connections for better availability"
+    },
+    {
+      "severity": "warning",
+      "category": "topology",
+      "device": "R2",
+      "interface": "",
+      "description": "Device has only 1 active interface(s)",
+      "recommendation": "Consider adding redundant connections for better availability"
+    },
+    {
+      "severity": "warning",
+      "category": "topology",
+      "device": "R3",
+      "interface": "",
+      "description": "Device has only 1 active interface(s)",
+      "recommendation": "Consider adding redundant connections for better availability"
+    },
+    {
+      "severity": "warning",
+      "category": "topology",
+      "device": "SW1",
+      "interface": "",
+      "description": "Device has only 1 active interface(s)",
+      "recommendation": "Consider adding redundant connections for better availability"
+    },
+    {
+      "severity": "warning",
+      "category": "mtu",
+      "device": "multiple",
+      "interface": "",
+      "description": "MTU mismatch in network 192.168.1.0/24: {1400, 1500}",
+      "recommendation": "Ensure consistent MTU settings across the same network segment"
+    }
+  ],
+  "summary": {
+    "total_devices": 5,
+    "device_types": {
+      "unknown": 1,
+      "router": 3,
+      "switch": 1
+    },
+    "total_issues": 6,
+    "connections": 0
+  },
+  "topology": {
+    "nodes": [
+      [
+        "PROBLEM_DEVICE",
+        {
+          "device_type": "unknown",
+          "model": "Unknown",
+          "ios_version": "15.1",
+          "interface_count": 1,
+          "routing_protocols": [],
+          "vlans": 0
+        }
+      ],
+      [
+        "R1",
+        {
+          "device_type": "router",
+          "model": "Unknown",
+          "ios_version": "15.1",
+          "interface_count": 1,
+          "routing_protocols": [
+            "OSPF"
+          ],
+          "vlans": 0
+        }
+      ],
+      [
+        "R2",
+        {
+          "device_type": "router",
+          "model": "Unknown",
+          "ios_version": "15.1",
+          "interface_count": 1,
+          "routing_protocols": [
+            "OSPF",
+            "BGP"
+          ],
+          "vlans": 0
+        }
+      ],
+      [
+        "R3",
+        {
+          "device_type": "router",
+          "model": "Unknown",
+          "ios_version": "15.1",
+          "interface_count": 1,
+          "routing_protocols": [
+            "OSPF"
+          ],
+          "vlans": 0
+        }
+      ],
+      [
+        "SW1",
+        {
+          "device_type": "switch",
+          "model": "Unknown",
+          "ios_version": "12.2",
+          "interface_count": 1,
+          "routing_protocols": [],
+          "vlans": 1
+        }
+      ]
+    ],
+    "edges": []
+  }
+}
